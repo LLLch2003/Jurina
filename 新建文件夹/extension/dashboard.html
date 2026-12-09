@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Amazon 商品监控器</title><link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main>
+    <header><div><div class="eyebrow">AMAZON · US · <span id="version">版本加载中</span></div><h1>商品监控器</h1><p>评分、评分数及其缺失状态、购物车价格或售卖方变化时，发送电脑桌面通知。</p></div><span id="status" class="badge">等待启动</span></header>
+    <section class="settings">
+      <label class="url-label">商品链接<input id="url" type="url" value="" placeholder="https://www.amazon.com/dp/你的ASIN" spellcheck="false"></label>
+      <label>检查间隔<select id="interval"><option value="1">每1分钟</option><option value="2">每2分钟</option><option value="5">每5分钟</option><option value="10">每10分钟</option><option value="30">每30分钟</option><option value="60">每小时</option></select></label>
+      <button id="start" class="primary">启动监控</button><button id="pause">暂停</button>
+    </section>
+    <div id="errors" role="alert" class="message" hidden></div>
+    <div id="message" role="status" class="message information" hidden></div>
+    <section class="product"><div id="asin" class="eyebrow">尚未选择商品</div><h2 id="title">启动后读取真实商品信息</h2><div class="metrics"><article><span>当前评分值</span><strong id="rating">—</strong><small>满分5分</small></article><article><span>当前评分数</span><strong id="count">—</strong><small id="countRaw">页面显示的 ratings 数</small></article><article><span>最近成功采集</span><strong id="collected" class="time">尚未采集</strong><small id="attempt">尚未检查</small></article></div></section>
+    <section class="product"><div class="eyebrow">当前购物车报价</div><div class="metrics"><article><span>商品价格（USD）</span><strong id="price">—</strong><small>页面展示价，未另算优惠券、运费或税费</small></article><article><span>售卖方 · Sold by</span><strong id="seller" class="seller">—</strong><small id="sellerId">与发货方 Ships from 分开识别</small></article><article><span>购物车报价状态</span><strong id="offerStatus" class="time">尚未采集</strong><small id="offerUpdated">尚无有效报价</small></article></div></section>
+    <nav><button id="check">立即刷新检查</button><button id="openTab">打开采集页</button><button id="keepPage">读取当前采集页</button><button id="test">测试桌面通知</button><button id="export">导出Excel</button></nav>
+    <section class="history"><div class="section-title"><h2>变化记录</h2><span id="eventCount">0条</span></div><div id="empty">首次成功采集建立基准，后续有效采集发生变化才会记在这里。</div><div class="history-scroll"><table id="historyTable" hidden><thead><tr><th>发现时间</th><th>评分值</th><th>评分数</th><th>价格（USD）</th><th>购物车售卖方</th><th>报价状态</th><th>通知状态</th></tr></thead><tbody id="events"></tbody></table></div></section>
+    <footer><p>保持Chrome运行、电脑联网且未休眠。监控会保留一个后台采集标签页；关掉面板不影响检查。浏览器可能延后检查，因此通知时间为发现变化的时间。</p><p>监控当前指定ASIN购物车中的展示价格和Sold by售卖方；价格会受规格、配送地区及账号影响。暂无购物车报价与数据未完整加载分开记录，未读取的价格不按0处理。升级后价格和售卖方首次完整读取只建立基准。</p><p>遇到验证码或登录要求：点击“打开采集页”，手动处理后点击“读取当前采集页”。采集失败时保留上次有效数据。这里记录的是该商品页面显示的评分值与ratings总数，Amazon可能合并多个变体的评分。</p><p>数据保存在这份Chrome配置中，最近500条变化可导出。系统勿扰或通知被关闭时，面板仍保留变化记录。</p></footer>
+  </main><script type="module" src="dashboard.js"></script>
+</body></html>

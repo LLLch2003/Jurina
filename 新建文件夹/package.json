@@ -1,0 +1,16 @@
+{
+  "name": "amazon-product-monitor",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Chrome extension for monitoring Amazon US ratings, Buy Box price and seller.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check-source.mjs",
+    "package": "node scripts/package.mjs"
+  }
+}

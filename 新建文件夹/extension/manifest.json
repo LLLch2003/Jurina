@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon 评分监控器",
+  "version": "1.2.0",
+  "description": "监控Amazon美国站商品评分、评分数、购物车价格和售卖方，变化时发送桌面通知并导出Excel。",
+  "minimum_chrome_version": "120",
+  "permissions": ["alarms", "storage", "notifications", "scripting"],
+  "host_permissions": ["https://www.amazon.com/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "打开评分监控器", "default_icon": "icon.png"},
+  "icons": {"128": "icon.png"},
+  "options_page": "dashboard.html"
+}
